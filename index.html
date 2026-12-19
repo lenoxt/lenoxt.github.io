@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenox Tuala - tualal.github.io</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f6f6f6;
+    color: #202122;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  a { color: #0645ad; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:visited { color: #0b0080; }
+
+  /* top bar */
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid #a7d7f9;
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 10px 16px 0;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .wordmark {
+    font-family: Georgia, "Linux Libertine", "Times New Roman", serif;
+    font-size: 22px;
+    color: #202122;
+    padding-bottom: 8px;
+  }
+  .wordmark small {
+    display: block;
+    font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+    color: #54595d;
+    margin-top: -4px;
+  }
+  .tabs { display: flex; gap: 2px; }
+  .tabs a {
+    padding: 7px 14px 6px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    color: #0645ad;
+    background: linear-gradient(#fff, #f0f6fc);
+  }
+  .tabs a.active {
+    background: #fff;
+    color: #202122;
+    border-color: #a7d7f9;
+    position: relative;
+    top: 1px;
+  }
+
+  /* layout */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+  }
+  .sidebar {
+    width: 170px;
+    flex-shrink: 0;
+    padding: 20px 14px;
+    font-size: 13px;
+  }
+  .sidebar h3 {
+    font-size: 11px;
+    font-weight: normal;
+    color: #54595d;
+    margin: 18px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #c8ccd1;
+  }
+  .sidebar ul { list-style: none; margin: 0; padding: 0; }
+  .sidebar li { padding: 2px 0; }
+
+  .content {
+    flex: 1;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #a7d7f9;
+    border-right: none;
+    padding: 20px 28px 32px;
+    margin-top: -1px;
+  }
+
+  h1.title {
+    font-family: Georgia, "Linux Libertine", "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0 0 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #a2a9b1;
+  }
+  .tagline { font-size: 13px; color: #54595d; margin-bottom: 14px; }
+
+  h2 {
+    font-family: Georgia, "Linux Libertine", "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 23px;
+    margin: 26px 0 10px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #a2a9b1;
+  }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  .edit { font-family: -apple-system, Arial, sans-serif; font-size: 12px; color: #54595d; margin-left: 8px; }
+  .edit a { color: #0645ad; }
+
+  p { margin: 0 0 10px; }
+  sup.ref { font-size: 11px; line-height: 1; }
+  sup.ref a { color: #0645ad; }
+
+  /* infobox */
+  .infobox {
+    float: right;
+    clear: right;
+    width: 270px;
+    margin: 4px 0 14px 20px;
+    border: 1px solid #a2a9b1;
+    background: #f8f9fa;
+    font-size: 13px;
+    line-height: 1.45;
+    border-collapse: collapse;
+  }
+  .infobox caption {
+    background: #cedff2;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 6px 8px;
+    text-align: center;
+    border: 1px solid #a2a9b1;
+    border-bottom: none;
+  }
+  .infobox .img td { text-align: center; padding: 10px 8px 4px; }
+  .photo {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+    background: #eaecf0;
+    border: 1px solid #c8ccd1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    color: #72777d;
+  }
+  .infobox .cap { font-size: 12px; padding: 4px 8px 8px; text-align: center; color: #202122; }
+  .infobox th {
+    text-align: left;
+    vertical-align: top;
+    padding: 5px 8px;
+    width: 38%;
+    font-weight: bold;
+  }
+  .infobox td { padding: 5px 8px; vertical-align: top; }
+  .infobox tr.sec th {
+    background: #cedff2;
+    text-align: center;
+    width: auto;
+  }
+
+  /* contents box */
+  .toc {
+    display: inline-block;
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    padding: 8px 18px 8px 14px;
+    margin: 6px 0 12px;
+    font-size: 13px;
+  }
+  .toc-title { text-align: center; font-weight: bold; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc li { padding: 1px 0; }
+
+  /* wikitable */
+  table.wikitable {
+    border-collapse: collapse;
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    margin: 10px 0 14px;
+    font-size: 14px;
+    width: 100%;
+  }
+  .wikitable th, .wikitable td { border: 1px solid #a2a9b1; padding: 6px 10px; vertical-align: top; }
+  .wikitable th { background: #eaecf0; text-align: center; }
+
+  ul.plain { margin: 4px 0 10px; padding-left: 22px; }
+  ul.plain li { padding: 1px 0; }
+
+  ol.refs { font-size: 13px; padding-left: 26px; margin: 6px 0; }
+  ol.refs li { padding: 2px 0; }
+
+  .cats {
+    margin-top: 28px;
+    padding: 6px 10px;
+    border: 1px solid #a2a9b1;
+    background: #f8f9fa;
+    font-size: 13px;
+  }
+
+  .footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 16px 30px 186px;
+    font-size: 12px;
+    color: #54595d;
+  }
+
+  .clear { clear: both; }
+
+  @media (max-width: 760px) {
+    .sidebar { display: none; }
+    .content { padding: 16px 16px 24px; border-left: none; }
+    .infobox { float: none; width: 100%; margin: 0 0 14px; }
+    .footer { padding-left: 16px; }
+    h1.title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="wordmark">tualal.github.io<small>The personal portfolio of Lenox Tuala</small></div>
+    <div class="tabs">
+      <a class="active" href="#">Article</a>
+      <a href="#Selected_works">Works</a>
+      <a href="#External_links">Contact</a>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h3>Navigation</h3>
+    <ul>
+      <li><a href="#">Main page</a></li>
+      <li><a href="#Career">Career</a></li>
+      <li><a href="#Selected_works">Selected works</a></li>
+      <li><a href="#Skills">Skills</a></li>
+    </ul>
+    <h3>Projects</h3>
+    <ul>
+      <li><a href="https://tualal.github.io/cutguide/">CutGuide</a></li>
+      <li><a href="https://tualal.github.io/long-story">Life Cycle of a Star</a></li>
+      <li><a href="frutiger-aero.html">Frutiger Aero archive</a></li>
+    </ul>
+    <h3>Contact</h3>
+    <ul>
+      <li><a href="mailto:lenoxtuala7@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/lenox-tuala-a7a87829a/">LinkedIn</a></li>
+      <li><a href="https://github.com/tualal">GitHub</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <h1 class="title">Lenox Tuala</h1>
+    <div class="tagline">From tualal.github.io, a portfolio of things that actually work</div>
+
+    <!-- INFOBOX -->
+    <table class="infobox">
+      <caption>Lenox Tuala</caption>
+      <tr class="img"><td colspan="2">
+        <div class="photo">LT</div>
+        <div class="cap">Replace with a photo</div>
+      </td></tr>
+      <tr class="sec"><th colspan="2">Background</th></tr>
+      <tr><th>Education</th><td>Washington State University (BA, 2026)</td></tr>
+      <tr><th>Field</th><td>Digital Technology and Culture</td></tr>
+      <tr><th>Occupation</th><td>Media and communications; front-end web developer</td></tr>
+      <tr><th>Employer</th><td>Oregon Metro</td></tr>
+      <tr><th>Based in</th><td>Portland metropolitan area, Oregon</td></tr>
+      <tr class="sec"><th colspan="2">Work</th></tr>
+      <tr><th>Known for</th><td>CutGuide<sup class="ref"><a href="#ref1">[1]</a></sup></td></tr>
+      <tr><th>Tools</th><td>HTML, CSS, JavaScript, Figma, Adobe Creative Suite</td></tr>
+      <tr><th>Website</th><td><a href="https://tualal.github.io">tualal.github.io</a></td></tr>
+      <tr><th>Contact</th><td><a href="mailto:lenoxtuala7@gmail.com">Email</a></td></tr>
+    </table>
+
+    <p><b>Lenox Tuala</b> is a media and communications professional and front-end web developer based in the Portland, Oregon area. Tuala graduated from Washington State University in May 2026 with a Bachelor of Arts in Humanities, specializing in Digital Technology and Culture. Tuala's experience spans collegiate sports media event operations and regional government records and communications, alongside a body of hand-coded web projects.</p>
+
+    <p>Tuala is best known for <a href="https://tualal.github.io/cutguide/">CutGuide</a>, a ten-page instructional website that teaches beginners how to run a structured fat loss phase.<sup class="ref"><a href="#ref1">[1]</a></sup> Every page on this site is written by hand in HTML, CSS, and JavaScript and hosted on GitHub Pages.</p>
+
+    <!-- TOC -->
+    <div class="toc">
+      <div class="toc-title">Contents</div>
+      <ol>
+        <li><a href="#Education">Early life and education</a></li>
+        <li><a href="#Career">Career</a>
+          <ol>
+            <li><a href="#Learfield">Learfield</a></li>
+            <li><a href="#Metro">Oregon Metro</a></li>
+          </ol>
+        </li>
+        <li><a href="#Selected_works">Selected works</a></li>
+        <li><a href="#Skills">Skills</a></li>
+        <li><a href="#See_also">See also</a></li>
+        <li><a href="#References">References</a></li>
+        <li><a href="#External_links">External links</a></li>
+      </ol>
+    </div>
+
+    <h2 id="Education">Early life and education<span class="edit">[edit]</span></h2>
+    <p>Tuala is originally from Long Beach, California. Tuala attended Washington State University in Pullman, Washington, and earned a Bachelor of Arts in Humanities with a focus on Digital Technology and Culture, graduating on May 9, 2026. Coursework included DTC 355, a web design and development class where most of the projects listed below began. After graduating, Tuala relocated to the Portland metropolitan area.</p>
+
+    <h2 id="Career">Career<span class="edit">[edit]</span></h2>
+
+    <h3 id="Learfield">Learfield</h3>
+    <p>Tuala completed an internship at Learfield, a collegiate sports media company, working in event operations and sponsor logistics. The role provided hands-on exposure to the business side of college athletics and the coordination work behind sponsored events.</p>
+
+    <h3 id="Metro">Oregon Metro</h3>
+    <p>Tuala currently works at Oregon Metro, the regional government for the Portland area, where responsibilities include maintaining records of council meetings and work sessions. Tuala also tracks agendas and recordings for CORE meetings, helps coordinate a calendar of community engagement events, and contributes to short-form social video for the agency.</p>
+
+    <h2 id="Selected_works">Selected works<span class="edit">[edit]</span></h2>
+    <table class="wikitable">
+      <tr><th>Year</th><th>Title</th><th>Type</th><th>Notes</th></tr>
+      <tr>
+        <td>2026</td>
+        <td><a href="https://tualal.github.io/cutguide/"><b>CutGuide</b></a><sup class="ref"><a href="#ref1">[1]</a></sup></td>
+        <td>Instructional website</td>
+        <td>Ten pages covering calories, macros, training, budget grocery shopping, hunger, plateaus, common mistakes, and life after a cut. Built with CSS Grid and a mobile-friendly nav.</td>
+      </tr>
+      <tr>
+        <td>2026</td>
+        <td><a href="https://tualal.github.io/long-story">Life Cycle of a Star</a><sup class="ref"><a href="#ref2">[2]</a></sup></td>
+        <td>Long-scroll page</td>
+        <td>A scrolling narrative from nebula to supernova.</td>
+      </tr>
+      <tr>
+        <td>2026</td>
+        <td><a href="frutiger-aero.html">Frutiger Aero archive</a><sup class="ref"><a href="#ref3">[3]</a></sup></td>
+        <td>Showcase page</td>
+        <td>A visual archive of the glossy early-2010s design style, with SVG illustrations, a timeline, and a palette.</td>
+      </tr>
+      <tr>
+        <td>2026</td>
+        <td><a href="https://tualal.github.io/activity21.html">Activity 21</a></td>
+        <td>Site analysis</td>
+        <td>Performance and security comparison of three fitness websites using four testing tools.</td>
+      </tr>
+      <tr>
+        <td>2026</td>
+        <td><a href="https://tualal.github.io/dark-flower">Dark Flower</a></td>
+        <td>Class project</td>
+        <td>Styled HTML and CSS project with a dark floral look.</td>
+      </tr>
+      <tr>
+        <td>2026</td>
+        <td><a href="https://tualal.github.io/anni-albers">Anni Albers</a></td>
+        <td>Class project</td>
+        <td>Tribute page for the textile artist.</td>
+      </tr>
+      <tr>
+        <td>2026</td>
+        <td><a href="https://tualal.github.io/responsive-recipe">Responsive Recipe</a></td>
+        <td>Class project</td>
+        <td>Mobile-first layout with CSS Grid and media queries. Related: <a href="https://tualal.github.io/favorite-recipe">Favorite Recipe</a> and <a href="https://tualal.github.io/recipe-minisite">Recipe Minisite</a>.</td>
+      </tr>
+      <tr>
+        <td>2026</td>
+        <td><a href="https://tualal.github.io/rhododendron">Rhododendron</a></td>
+        <td>Class project</td>
+        <td>Nature-themed CSS design exercise.</td>
+      </tr>
+      <tr>
+        <td>2026</td>
+        <td><a href="https://tualal.github.io/codelogs/log6.html">Code Logs</a></td>
+        <td>Documentation</td>
+        <td>Six entries documenting HTML and CSS techniques learned over the semester.</td>
+      </tr>
+    </table>
+
+    <h2 id="Skills">Skills<span class="edit">[edit]</span></h2>
+    <ul class="plain">
+      <li><b>Web:</b> HTML, CSS, JavaScript, CSS Grid, responsive design, GitHub Pages</li>
+      <li><b>Design:</b> Figma, Adobe Creative Suite, wireframing</li>
+      <li><b>Media and communications:</b> event operations, sponsor logistics, meeting records, social video</li>
+    </ul>
+
+    <h2 id="See_also">See also<span class="edit">[edit]</span></h2>
+    <ul class="plain">
+      <li><a href="frutiger-aero.html">Frutiger Aero</a>, the design style this site used to wear</li>
+    </ul>
+
+    <h2 id="References">References<span class="edit">[edit]</span></h2>
+    <ol class="refs">
+      <li id="ref1">"CutGuide: How to Run a Cut Phase". <a href="https://tualal.github.io/cutguide/">tualal.github.io/cutguide</a>.</li>
+      <li id="ref2">"Life Cycle of a Star". <a href="https://tualal.github.io/long-story">tualal.github.io/long-story</a>.</li>
+      <li id="ref3">"Frutiger Aero: A Visual Archive". <a href="frutiger-aero.html">frutiger-aero.html</a>.</li>
+    </ol>
+
+    <h2 id="External_links">External links<span class="edit">[edit]</span></h2>
+    <ul class="plain">
+      <li><a href="https://github.com/tualal">Lenox Tuala on GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/lenox-tuala-a7a87829a/">Lenox Tuala on LinkedIn</a></li>
+      <li><a href="mailto:lenoxtuala7@gmail.com">lenoxtuala7@gmail.com</a></li>
+    </ul>
+
+    <div class="cats">
+      <b>Categories:</b>
+      <a href="#">2026 graduates</a> |
+      <a href="#">Washington State University alumni</a> |
+      <a href="#">Web developers</a> |
+      <a href="#">People from Long Beach, California</a> |
+      <a href="#">Living people</a>
+    </div>
+
+    <div class="clear"></div>
+  </main>
+</div>
+
+<div class="footer">
+  This page was last edited on 18 December 2026, at 19:38.<br>
+  Content &copy; 2026 Lenox Tuala. Hosted on GitHub Pages.
+</div>
+
+</body>
+</html>
